@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+reclaim-log.txt
+reclaim-crash.txt
+publish/
+publish-fd/
+dist/

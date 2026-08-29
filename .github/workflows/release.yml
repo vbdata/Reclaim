@@ -1,0 +1,70 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write        # required for build provenance attestation
+  attestations: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Version from tag
+        id: ver
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}" -replace '^v',''
+          if (-not $v) { $v = "1.0.0" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build all distribution forms
+        shell: pwsh
+        run: ./build.ps1 -Version ${{ steps.ver.outputs.version }}
+
+      # Proves this exact binary came from this exact public source.
+      # Verify with: gh attestation verify <file> --repo ${{ github.repository }}
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v1
+        with:
+          subject-path: |
+            dist/*.exe
+            dist/*.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reclaim-${{ steps.ver.outputs.version }}
+          path: dist/*
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body: |
+            Download one file and run it. No installer.
+
+            | File | Size | Notes |
+            |---|---|---|
+            | `Reclaim-${{ steps.ver.outputs.version }}-win-x64.zip` | ~61 MB | **Recommended.** Self-contained, no runtime needed. |
+            | `Reclaim-${{ steps.ver.outputs.version }}-win-x64-framework-dependent.exe` | ~0.4 MB | Needs the .NET 8 Desktop Runtime. Fewest antivirus false positives. |
+            | `Reclaim-${{ steps.ver.outputs.version }}-win-x64-single-file.exe` | ~154 MB | One file, unpacks at startup. Most convenient, most likely to be flagged. |
+
+            Verify your download against `SHA256SUMS.txt`, or check provenance:
+
+            ```
+            gh attestation verify <file> --repo ${{ github.repository }}
+            ```
+
+            These builds are **not code signed yet**, so Windows SmartScreen and some
+            scanners will complain. See [docs/ANTIVIRUS.md](docs/ANTIVIRUS.md).

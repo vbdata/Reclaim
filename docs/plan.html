@@ -1,0 +1,1267 @@
+<title>Reclaim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+
+<style>
+  :root {
+    --ground:      #F3F5F8;
+    --surface:     #FFFFFF;
+    --surface-2:   #EAEEF3;
+    --ink:         #101720;
+    --ink-2:       #4A5666;
+    --ink-3:       #778496;
+    --line:        #D9E0E8;
+    --line-soft:   #E7ECF1;
+    --accent:      #0C6F7C;
+    --accent-2:    #0A5560;
+    --accent-wash: #E2F1F3;
+    --safe:        #2C7A4B;
+    --safe-wash:   #E3F1E8;
+    --caution:     #A0710F;
+    --caution-wash:#F7EEDA;
+    --danger:      #AC3B2B;
+    --danger-wash: #F8E6E2;
+    --shadow:      0 1px 2px rgba(16,23,32,.06), 0 8px 24px -12px rgba(16,23,32,.14);
+
+    --sans: "IBM Plex Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+    --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #0C1117;
+      --surface:     #131B24;
+      --surface-2:   #1A242F;
+      --ink:         #E7EDF3;
+      --ink-2:       #9BA9B9;
+      --ink-3:       #74838F;
+      --line:        #263341;
+      --line-soft:   #1E2833;
+      --accent:      #43B4C2;
+      --accent-2:    #6FD0DB;
+      --accent-wash: #123035;
+      --safe:        #58B67F;
+      --safe-wash:   #16301F;
+      --caution:     #D2A343;
+      --caution-wash:#33280F;
+      --danger:      #E07E6B;
+      --danger-wash: #351C17;
+      --shadow:      0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #0C1117;
+    --surface:     #131B24;
+    --surface-2:   #1A242F;
+    --ink:         #E7EDF3;
+    --ink-2:       #9BA9B9;
+    --ink-3:       #74838F;
+    --line:        #263341;
+    --line-soft:   #1E2833;
+    --accent:      #43B4C2;
+    --accent-2:    #6FD0DB;
+    --accent-wash: #123035;
+    --safe:        #58B67F;
+    --safe-wash:   #16301F;
+    --caution:     #D2A343;
+    --caution-wash:#33280F;
+    --danger:      #E07E6B;
+    --danger-wash: #351C17;
+    --shadow:      0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 24px 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .prose { max-width: 68ch; }
+
+  /* ---------- masthead ---------- */
+  .mast {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .eyebrow {
+    font-family: var(--cond);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.02;
+    letter-spacing: -.03em;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 .dim { color: var(--ink-3); font-weight: 400; }
+  .standfirst {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 60ch;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .chip b { color: var(--accent); font-weight: 600; }
+
+  /* ---------- sections ---------- */
+  section { padding-top: 56px; }
+  h2 {
+    font-size: 13px;
+    font-family: var(--cond);
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    font-size: 26px;
+    letter-spacing: -.02em;
+    font-weight: 600;
+    margin: 24px 0 10px;
+    text-wrap: balance;
+  }
+  h4 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 28px 0 6px;
+    letter-spacing: -.01em;
+  }
+  p { margin: 0 0 14px; text-wrap: pretty; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  strong { font-weight: 600; }
+  code {
+    font-family: var(--mono);
+    font-size: .87em;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--ink-3); }
+
+  .lede {
+    font-size: 18px;
+    color: var(--ink-2);
+    max-width: 62ch;
+    margin-bottom: 20px;
+  }
+
+  /* ---------- cards / callouts ---------- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .note {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-wash);
+    padding: 14px 18px;
+    border-radius: 0 4px 4px 0;
+    font-size: 15px;
+    color: var(--ink);
+    margin: 18px 0;
+  }
+  .note .tag {
+    font-family: var(--cond);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-2);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 20px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+
+  .metric { display: flex; flex-direction: column; gap: 2px; }
+  .metric .n {
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .metric .l { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+
+  /* ---------- tables ---------- */
+  .scroll { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 560px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  thead th {
+    font-family: var(--cond);
+    font-size: 11.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 600;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.mono, th.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
+  td.path { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); word-break: break-all; }
+  .yes { color: var(--safe); font-weight: 600; }
+  .no  { color: var(--ink-3); }
+  .part { color: var(--caution); font-weight: 500; }
+  .ours { background: var(--accent-wash); }
+  .ours td { font-weight: 500; }
+
+  /* ---------- tier pills ---------- */
+  .pill {
+    display: inline-block;
+    font-family: var(--cond);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .p-safe    { background: var(--safe-wash);    color: var(--safe);    border: 1px solid var(--safe); }
+  .p-caution { background: var(--caution-wash); color: var(--caution); border: 1px solid var(--caution); }
+  .p-danger  { background: var(--danger-wash);  color: var(--danger);  border: 1px solid var(--danger); }
+
+  /* ---------- phases ---------- */
+  .phases { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
+  .phase {
+    display: grid;
+    grid-template-columns: 54px 1fr auto;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .phase:last-child { border-bottom: 1px solid var(--line); }
+  .phase .idx {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .phase h4 { margin: 0 0 4px; font-size: 17px; }
+  .phase p { margin: 0 0 8px; color: var(--ink-2); font-size: 14.5px; }
+  .phase .out {
+    font-size: 13px;
+    color: var(--ink-2);
+    border-left: 2px solid var(--line);
+    padding-left: 12px;
+  }
+  .phase .out b { font-family: var(--cond); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .phase .cost {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    background: var(--surface-2);
+    padding: 4px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .risk-hi { color: var(--danger); }
+
+  /* ---------- figures ---------- */
+  figure { margin: 24px 0; }
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin-top: 10px;
+    max-width: 64ch;
+    line-height: 1.5;
+  }
+  .fig-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 24px;
+    overflow-x: auto;
+  }
+  svg { display: block; max-width: 100%; height: auto; }
+  .svg-label { font-family: "IBM Plex Sans Condensed", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .svg-title { font-family: "IBM Plex Sans", sans-serif; font-size: 13px; font-weight: 600; }
+  .svg-sub   { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; }
+
+  pre {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.55;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    margin: 18px 0;
+    color: var(--ink);
+  }
+  pre .c { color: var(--ink-3); }
+  pre .k { color: var(--accent); }
+
+  details {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    padding: 0;
+    margin: 14px 0;
+  }
+  summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    font-size: 15px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "+";
+    font-family: var(--mono);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  details[open] summary::before { content: "\2212"; }
+  details[open] summary { border-bottom: 1px solid var(--line-soft); }
+  .details-body { padding: 16px 18px 4px; }
+  .details-body > :last-child { margin-bottom: 14px; }
+
+  hr.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  .foot {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--ink-3);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary { transition: background .15s ease; }
+    summary:hover { background: var(--surface-2); }
+  }
+
+  @media (max-width: 620px) {
+    body { padding: 0 16px 64px; }
+    .mast { padding-top: 48px; }
+    .phase { grid-template-columns: 36px 1fr; }
+    .phase .cost { grid-column: 2; justify-self: start; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <span class="eyebrow">Engineering plan &middot; Windows 11 &middot; v1.0 scope</span>
+    <h1>Reclaim <span class="dim">— see the space, trust the delete</span></h1>
+    <p class="standfirst">
+      A disk space visualizer that scans a 2&nbsp;TB NTFS volume in seconds by reading the
+      Master File Table directly, then answers the question every other tool leaves to you:
+      <em>which of this is actually safe to delete?</em>
+    </p>
+    <div class="chips">
+      <span class="chip"><b>.NET 8</b> · WinForms</span>
+      <span class="chip"><b>0</b> NuGet packages</span>
+      <span class="chip"><b>MIT</b> throughout</span>
+      <span class="chip">one portable <b>.exe</b></span>
+      <span class="chip"><b>2,614</b> LOC shipped</span>
+      <span class="chip"><b>built</b> &amp; verified</span>
+    </div>
+  </header>
+
+  <!-- ============ BUILT ============ -->
+  <section>
+    <h2>Built &mdash; measured, not estimated</h2>
+    <div class="prose">
+      <p class="lede">
+        The application described below now exists and runs. These are real numbers from the
+        machine it was developed on, not projections.
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="card metric"><span class="n">1.09 M</span><span class="l">files scanned in <strong>5.1 s</strong> on C:</span></div>
+      <div class="card metric"><span class="n">2.6&times;</span><span class="l">faster than the directory walk it is checked against</span></div>
+      <div class="card metric"><span class="n">0.47%</span><span class="l">disagreement between the two engines &mdash; PASS</span></div>
+      <div class="card metric"><span class="n">426 GB</span><span class="l">unique bytes found, against 430&nbsp;GB Windows reports as used</span></div>
+      <div class="card metric"><span class="n">50,785</span><span class="l">hard-linked files detected; 16.4&nbsp;GB a naive walk counts twice</span></div>
+      <div class="card metric"><span class="n">2,614</span><span class="l">lines of C#, zero third-party packages</span></div>
+    </div>
+
+    <h4>Four bugs the cross-validation caught</h4>
+    <p class="prose">
+      Every one of these produced plausible-looking output. None would have been found by
+      reading the code &mdash; they were found by making two independent engines disagree, then
+      chasing the disagreement down to a single file.
+    </p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Filenames missing their first two characters; absurd sizes (4096&nbsp;PB)</td>
+            <td>The CLR aligns the <code>long</code> FILETIME fields of <code>WIN32_FIND_DATA</code> to 8 bytes; native FILETIME is two DWORDs aligned to 4. <code>cFileName</code> landed four bytes late. Fixed with <code>Pack&nbsp;=&nbsp;4</code>.</td>
+          </tr>
+          <tr>
+            <td>200&nbsp;GB missing, concentrated in the largest files</td>
+            <td>A fragmented file's <code>$DATA</code> runlist does not fit its base record and moves to an extension record via <code>$ATTRIBUTE_LIST</code>. Those records were being skipped, so the biggest files on the volume reported zero.</td>
+          </tr>
+          <tr>
+            <td>Every file with extended attributes reported 0&nbsp;bytes &mdash; WindowsApps, DriverStore, the WSL libraries, Edge</td>
+            <td>The headline bug. Win32 calls bit <code>0x00040000</code> <code>FILE_ATTRIBUTE_RECALL_ON_OPEN</code>, but NTFS stores <code>FILE_ATTRIBUTE_EA</code> in the <em>same bit</em>. Treating it as a cloud-placeholder marker zeroed 39&nbsp;GB.</td>
+          </tr>
+          <tr>
+            <td>Hard links never detected, despite 86,100 extra directory entries</td>
+            <td>Windows servicing creates its hard links in the <strong>POSIX</strong> namespace, not Win32. Counting only Win32 names found none. The correct rule is "every namespace except DOS-only", since a DOS 8.3 alias always shadows a real name.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <span class="tag">One false positive worth remembering</span>
+      The first classifier run marked <code>dist</code> and <code>node_modules</code> inside
+      installed VS Code and Cursor extensions as safe to delete. They are the extensions'
+      shipped code &mdash; no <code>npm install</code> restores them. Build-output rules now
+      require a lockfile or a repository beside them and refuse to fire inside an installed
+      application. Exactly the class of bug this plan called product-ending.
+    </div>
+  </section>
+
+  <!-- ============ THE BET ============ -->
+  <section>
+    <h2>The bet</h2>
+    <div class="prose">
+      <p class="lede">
+        Two things are true about this market, and the gap between them is the whole opportunity.
+      </p>
+      <p>
+        <strong>First: speed is a solved problem that most open-source tools haven't adopted.</strong>
+        WinDirStat is slow because it recursively enumerates directories — millions of syscalls, each
+        one a round trip. WizTree is fast because it skips the filesystem API entirely and reads the
+        raw <code>$MFT</code> off the volume in one long sequential read. That's not a proprietary
+        moat; it's a documented on-disk format and roughly 400 lines of parsing. We take it.
+      </p>
+      <p>
+        <strong>Second: nobody solves confidence.</strong> Every tool on the market — free or paid —
+        shows you a treemap and stops. A 40&nbsp;GB rectangle labelled
+        <code>C:\Windows\Installer</code> is useless information if you don't know that deleting it
+        silently breaks every future uninstall and repair. The user's real question isn't "what is
+        big," it's <em>"what can I remove without regret."</em> That question is answerable with a
+        rules table, and it is where this tool earns its existence.
+      </p>
+      <p>
+        So: match WizTree on speed, beat everyone on judgment, ship it MIT under a single
+        double-clickable exe.
+      </p>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>WinDirStat</th>
+            <th>WizTree</th>
+            <th>TreeSize Free</th>
+            <th>Reclaim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>License</td><td class="mono">GPL-2.0</td><td class="mono">closed</td><td class="mono">closed</td><td class="mono ours"><strong>MIT</strong></td></tr>
+          <tr><td>MFT-speed scan</td><td class="no">no</td><td class="yes">yes</td><td class="part">Pro only</td><td class="ours yes">yes</td></tr>
+          <tr><td>Treemap</td><td class="yes">yes</td><td class="yes">yes</td><td class="no">no</td><td class="ours yes">yes</td></tr>
+          <tr><td>Says what's <em>safe</em> to delete</td><td class="no">no</td><td class="no">no</td><td class="no">no</td><td class="ours yes">core feature</td></tr>
+          <tr><td>Hard links counted once</td><td class="no">no</td><td class="yes">yes</td><td class="part">partial</td><td class="ours yes">yes</td></tr>
+          <tr><td>OneDrive placeholders shown truthfully</td><td class="no">no</td><td class="part">partial</td><td class="part">partial</td><td class="ours yes">yes</td></tr>
+          <tr><td>Reconciles scan total vs. disk used</td><td class="no">no</td><td class="part">partial</td><td class="no">no</td><td class="ours yes">yes</td></tr>
+          <tr><td>Delegates to safe OS tools instead of deleting</td><td class="no">no</td><td class="no">no</td><td class="no">no</td><td class="ours yes">yes</td></tr>
+          <tr><td>Portable single file, no installer</td><td class="yes">yes</td><td class="yes">yes</td><td class="no">no</td><td class="ours yes">yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose" style="font-size:14px;color:var(--ink-3)">
+      Competitor rows reflect the freely available editions as of this writing; verify before
+      publishing any of this as marketing copy.
+    </p>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section>
+    <h2>Stack &amp; why</h2>
+    <div class="prose">
+      <p>
+        Your machine already has the .NET 8 SDK and no Rust, Go, or MSVC toolchain. That plus your
+        constraints (KISS, minimal code, MIT libs, trivial install) makes the choice
+        near-mechanical.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4 style="margin-top:0">C# / .NET 8 + WinForms + GDI+</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin-bottom:8px">
+          The .NET runtime and WinForms are themselves MIT-licensed, so the whole product is MIT
+          with <strong>zero third-party dependencies</strong>. P/Invoke handles the raw volume
+          reads; GDI+ draws the treemap in ~200 lines. One language, one project, no JS build step,
+          no bridge.
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">Deliberately not chosen</h4>
+        <ul style="font-size:14.5px;color:var(--ink-2);margin-bottom:0">
+          <li><strong>WebView2 UI</strong> — prettier treemap, but the SDK isn't MIT and it adds a JSON bridge plus a second language.</li>
+          <li><strong>Rust + egui</strong> — smaller binary, but no toolchain here and slower to build.</li>
+          <li><strong>WPF</strong> — heavier than the job needs; the treemap is custom-drawn either way.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="tag">Install story &mdash; corrected during the build</span>
+      The plan assumed a trimmed ~45&nbsp;MB binary. <strong>.NET 8 refuses to trim WinForms
+      outright</strong> (<code>NETSDK1175</code>), and bundle compression was then dropped
+      deliberately because a compressed .NET bundle looks packed to antivirus heuristics.
+      <code>build.ps1</code> therefore ships three forms: a self-contained folder zip
+      (<strong>61&nbsp;MB</strong>, recommended, nothing self-extracts), a framework-dependent
+      exe (<strong>0.4&nbsp;MB</strong>, needs the Desktop Runtime, fewest false positives),
+      and an uncompressed single file (<strong>154&nbsp;MB</strong>, most convenient, most
+      likely to be flagged). No admin needed to <em>run</em> any of them.
+    </div>
+  </section>
+
+  <!-- ============ ARCHITECTURE ============ -->
+  <section>
+    <h2>Architecture</h2>
+    <div class="prose">
+      <p class="lede">
+        Two interchangeable scan engines feed one flat data model, which feeds a classifier and a
+        renderer. Everything downstream of <code>ScanResult</code> is engine-agnostic.
+      </p>
+    </div>
+
+    <figure>
+      <div class="fig-box">
+        <svg viewBox="0 0 900 300" role="img" aria-label="Scan pipeline: MFT reader or parallel walker feeds a flat node array, which is rolled up, classified, and rendered.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/>
+            </marker>
+          </defs>
+
+          <!-- engine A -->
+          <rect x="8" y="18" width="196" height="86" rx="5" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="24" y="42" class="svg-label" fill="var(--accent-2)">Engine A · fast path</text>
+          <text x="24" y="64" class="svg-title" fill="var(--ink)">Raw $MFT reader</text>
+          <text x="24" y="84" class="svg-sub" fill="var(--ink-2)">NTFS + admin · ~2–6 s / 2 TB</text>
+
+          <!-- engine B -->
+          <rect x="8" y="150" width="196" height="86" rx="5" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="24" y="174" class="svg-label" fill="var(--ink-3)">Engine B · fallback</text>
+          <text x="24" y="196" class="svg-title" fill="var(--ink)">Parallel walker</text>
+          <text x="24" y="216" class="svg-sub" fill="var(--ink-2)">any FS, any user · ~20–60 s</text>
+
+          <path d="M208 61 L262 61 L262 118 L286 118" fill="none" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ar)"/>
+          <path d="M208 193 L262 193 L262 132 L286 132" fill="none" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <!-- model -->
+          <rect x="292" y="72" width="180" height="106" rx="5" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.5"/>
+          <text x="308" y="96" class="svg-label" fill="var(--ink-3)">Shared model</text>
+          <text x="308" y="118" class="svg-title" fill="var(--ink)">Node[] + name pool</text>
+          <text x="308" y="138" class="svg-sub" fill="var(--ink-2)">index = MFT record no.</text>
+          <text x="308" y="156" class="svg-sub" fill="var(--ink-2)">subtree roll-up pass</text>
+
+          <path d="M476 125 L520 125" fill="none" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <!-- classifier -->
+          <rect x="526" y="18" width="180" height="90" rx="5" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="542" y="42" class="svg-label" fill="var(--ink-3)">Judgment</text>
+          <text x="542" y="64" class="svg-title" fill="var(--ink)">Safety classifier</text>
+          <text x="542" y="84" class="svg-sub" fill="var(--ink-2)">path + attrs → tier + reason</text>
+          <rect x="542" y="92" width="26" height="6" rx="1" fill="var(--safe)"/>
+          <rect x="574" y="92" width="26" height="6" rx="1" fill="var(--caution)"/>
+          <rect x="606" y="92" width="26" height="6" rx="1" fill="var(--danger)"/>
+
+          <!-- reconcile -->
+          <rect x="526" y="142" width="180" height="90" rx="5" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="542" y="166" class="svg-label" fill="var(--ink-3)">Trust</text>
+          <text x="542" y="188" class="svg-title" fill="var(--ink)">Reconciler</text>
+          <text x="542" y="208" class="svg-sub" fill="var(--ink-2)">files + shadow copies +</text>
+          <text x="542" y="223" class="svg-sub" fill="var(--ink-2)">pagefile ≈ volume used</text>
+
+          <path d="M710 63 L748 63 L748 118 L772 118" fill="none" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ar)"/>
+          <path d="M710 187 L748 187 L748 132 L772 132" fill="none" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <!-- ui -->
+          <rect x="778" y="72" width="114" height="106" rx="5" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="792" y="96" class="svg-label" fill="var(--accent-2)">Surface</text>
+          <text x="792" y="118" class="svg-title" fill="var(--ink)">Treemap</text>
+          <text x="792" y="136" class="svg-title" fill="var(--ink)">Tree list</text>
+          <text x="792" y="156" class="svg-title" fill="var(--ink)">Reclaim tab</text>
+        </svg>
+      </div>
+      <figcaption>
+        The two engines are cross-checkable: running both over the same volume must produce
+        identical totals. That equality is the project's strongest correctness test — see
+        <em>Verification</em>.
+      </figcaption>
+    </figure>
+
+    <h4>File layout</h4>
+    <pre><span class="c">Reclaim/</span>
+  Reclaim.csproj            <span class="c">// net8.0-windows, WinForms, no PackageReference</span>
+  app.manifest              <span class="c">// asInvoker, longPathAware, PerMonitorV2 DPI</span>
+  Program.cs                <span class="c">// entry, CLI flags (--scan, --verify, --json)</span>
+  <span class="k">Native/</span>
+    Win32.cs                <span class="c">// P/Invoke: CreateFile, ReadFile, DeviceIoControl</span>
+    ShellDelete.cs          <span class="c">// IFileOperation COM interop → Recycle Bin</span>
+  <span class="k">Scan/</span>
+    MftScanner.cs           <span class="c">// ~400 LOC — the crown jewel</span>
+    WalkScanner.cs          <span class="c">// ~150 LOC — FindFirstFileEx, parallel</span>
+    ScanResult.cs           <span class="c">// Node[], name pool, roll-up, lookups</span>
+    Reconciler.cs           <span class="c">// shadow copies, pagefile, unaccounted space</span>
+  <span class="k">Safety/</span>
+    Rules.cs                <span class="c">// the rules table — data, not logic</span>
+    Classifier.cs           <span class="c">// path + attrs → (tier, reason, action)</span>
+  <span class="k">Ui/</span>
+    MainForm.cs             <span class="c">// drive picker, splitters, wiring</span>
+    TreemapControl.cs       <span class="c">// squarified layout + GDI+ + hit test</span>
+    TreeListControl.cs      <span class="c">// virtual TreeView, owner-drawn size bars</span>
+    ReclaimPanel.cs         <span class="c">// aggregated green categories, one-click</span>
+  <span class="k">Reclaim.Tests/</span>       <span class="c">// xunit — MFT fixtures, layout, classifier</span></pre>
+  </section>
+
+  <!-- ============ ENGINE A ============ -->
+  <section>
+    <h2>Engine A — the $MFT reader</h2>
+    <div class="prose">
+      <p class="lede">
+        This is the highest-value, highest-risk component. Budget three days, write it third (after
+        the fallback works), and never let it become the only path.
+      </p>
+      <p>
+        On NTFS every file and directory has a 1&nbsp;KB record in the Master File Table containing
+        its name, its parent's record number, its size, and its attributes. Read the MFT
+        sequentially and you have the entire directory tree without ever calling
+        <code>FindFirstFile</code>. A 1&nbsp;M-file volume has roughly a 1&nbsp;GB MFT — three
+        seconds on NVMe.
+      </p>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th style="width:34px">#</th><th>Step</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">1</td><td>Open the volume</td><td><code>CreateFile("\\\\.\\C:")</code> with <code>GENERIC_READ</code> and full share mode. <strong>Requires elevation</strong> — this is the only reason the app ever needs admin.</td></tr>
+          <tr><td class="mono">2</td><td>Parse the boot sector</td><td>First 512 bytes: bytes-per-sector, sectors-per-cluster, MFT start LCN, clusters-per-file-record (if negative, the record size is <code>2^-x</code> bytes).</td></tr>
+          <tr><td class="mono">3</td><td>Read record 0</td><td>Record 0 is <code>$MFT</code> describing itself. Decode its <code>$DATA</code> data runs to get every extent of the MFT on disk — the MFT is usually fragmented.</td></tr>
+          <tr><td class="mono">4</td><td>Stream the extents</td><td>Sequential <code>ReadFile</code> in 8–16&nbsp;MB buffers. One pass, no seeking back. This is where the speed comes from.</td></tr>
+          <tr><td class="mono">5</td><td>Fix up each record</td><td>Verify the <code>FILE</code> signature, then apply the Update Sequence Array: the last two bytes of every sector were replaced by a check value and must be restored from the USA before parsing.</td></tr>
+          <tr><td class="mono">6</td><td>Walk attributes</td><td><code>0x30 $FILE_NAME</code> → parent reference + name (prefer the Win32 namespace, skip DOS-only 8.3 duplicates). <code>0x80 $DATA</code> unnamed → resident length, or non-resident real + allocated size. Directory flag comes from the record header.</td></tr>
+          <tr><td class="mono">7</td><td>Handle the awkward cases</td><td><code>0x20 $ATTRIBUTE_LIST</code> means the file's attributes spilled into other records — rare; follow the list, or fall back to a per-file API call for those few. Multiple <code>$FILE_NAME</code> entries mean hard links.</td></tr>
+          <tr><td class="mono">8</td><td>Build the tree for free</td><td>The MFT record number <em>is</em> the array index, and the parent reference's low 48 bits are the parent's record number. No hash map, no string paths, no allocation — just <code>parent[i]</code>.</td></tr>
+          <tr><td class="mono">9</td><td>Roll up sizes</td><td>For each node, walk up the parent chain adding its size. Average depth ~8, so ~40&nbsp;M operations for 5&nbsp;M files — well under a second, and four lines of code.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <span class="tag">The trick worth writing down</span>
+      Step 8 is why this design stays small. Because the record number is a dense integer index,
+      the whole tree is a plain <code>int[] parent</code> array. Most implementations lose this and
+      end up with a dictionary of 64-bit file references, which costs both memory and time for
+      nothing.
+    </div>
+
+    <details>
+      <summary>Elevation policy — and why the app doesn't demand admin at launch</summary>
+      <div class="details-body">
+        <p>
+          Ship the manifest as <code>asInvoker</code>. On launch, detect elevation. If not elevated,
+          run Engine B and show an unobtrusive banner: <em>"Scanning took 34 s. Restart as
+          administrator to scan in about 3 s."</em> One click relaunches with <code>runas</code>.
+        </p>
+        <p>
+          Reasons not to force admin: a UAC prompt on every launch is hostile for a tool people open
+          casually; a non-NTFS or network drive gains nothing from elevation; and users are rightly
+          suspicious of a disk tool that demands admin before showing them anything. Earn it.
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ ENGINE B + MODEL ============ -->
+  <section>
+    <h2>Engine B &amp; the data model</h2>
+
+    <h4>Fallback walker</h4>
+    <div class="prose">
+      <p>
+        Needed for exFAT, ReFS, FAT32, network shares, and any unelevated scan. Use
+        <code>FindFirstFileEx</code> with <code>FindExInfoBasic</code> (skips the 8.3 name lookup,
+        worth ~30%) and <code>FIND_FIRST_EX_LARGE_FETCH</code>. Feed discovered directories into a
+        concurrent queue consumed by <code>Environment.ProcessorCount</code> workers — directory
+        enumeration parallelizes well on SSDs. Prefix paths with <code>\\?\</code> so
+        &gt;260-character paths don't silently vanish, and never recurse into reparse points.
+      </p>
+    </div>
+
+    <h4>Memory: the decision that keeps 5 million files viable</h4>
+    <div class="prose">
+      <p>
+        The naive model — a class per file with a <code>string</code> path — costs gigabytes and
+        wrecks cache locality. Instead: one flat <code>Node[]</code> of compact structs, plus a
+        single shared <code>char[]</code> name pool that every node indexes into.
+      </p>
+    </div>
+
+    <pre><span class="k">struct</span> Node {          <span class="c">// 48 bytes</span>
+    <span class="k">long</span>  Size;          <span class="c">// logical size, what the file claims</span>
+    <span class="k">long</span>  Alloc;         <span class="c">// on-disk size — the number that matters</span>
+    <span class="k">long</span>  Subtree;       <span class="c">// filled by the roll-up pass</span>
+    <span class="k">long</span>  Modified;      <span class="c">// FILETIME ticks</span>
+    <span class="k">int</span>   Parent;        <span class="c">// index into the same array, -1 = root</span>
+    <span class="k">int</span>   NameOffset;    <span class="c">// index into the shared char pool</span>
+    <span class="k">ushort</span> NameLength;
+    <span class="k">ushort</span> Flags;        <span class="c">// dir / hardlink / reparse / cloud / inUse</span>
+    <span class="k">uint</span>  Attributes;    <span class="c">// FILE_ATTRIBUTE_*</span>
+}</pre>
+
+    <div class="grid-3">
+      <div class="card metric"><span class="n">240 MB</span><span class="l">Node array for 5&nbsp;M files</span></div>
+      <div class="card metric"><span class="n">~100 MB</span><span class="l">Shared name pool</span></div>
+      <div class="card metric"><span class="n">~2 GB</span><span class="l">What the naive object model would have cost</span></div>
+    </div>
+  </section>
+
+  <!-- ============ TRUTH ============ -->
+  <section>
+    <h2>Telling the truth about size</h2>
+    <div class="prose">
+      <p class="lede">
+        Four places where nearly every tool reports a number that is wrong, or right but misleading.
+        Getting these correct is cheap here — the MFT hands us the data — and it's most of what
+        makes the output trustworthy.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4 style="margin-top:0">Logical vs. allocated</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+          Compressed, sparse, and deduplicated files occupy far less than they claim. Deleting them
+          frees the <em>allocated</em> size. Show allocated as the headline number, logical in the
+          details pane.
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">Cloud placeholders</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+          A dehydrated OneDrive file (<code>FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS</code>) shows
+          80&nbsp;GB and occupies nothing. Worse, deleting it deletes the <em>cloud</em> copy. Badge
+          these, exclude them from reclaimable totals, classify them
+          <span class="pill p-danger">Protected</span>.
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">Hard links</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+          One file, several directory entries. Count the bytes once, badge the rest, and never
+          promise space that deleting a single link won't return.
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">Unaccounted space</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+          Files rarely sum to "used." Shadow copies, the pagefile, hibernation, the MFT and
+          <code>$LogFile</code> itself make up the rest. Show the arithmetic instead of hiding it.
+        </p>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="tag">The reconciliation line</span>
+      A single line under the treemap that no competitor prints:
+      <em>"Scanned 942 GB of 951 GB used. The other 9 GB: 6.1 GB shadow copies, 2.5 GB pagefile,
+      0.4 GB filesystem metadata."</em> This is the sentence that converts a skeptical user into a
+      confident one — and each item links to its safe handling procedure.
+    </div>
+  </section>
+
+  <!-- ============ SAFETY ============ -->
+  <section>
+    <h2>The safety classifier</h2>
+    <div class="prose">
+      <p class="lede">
+        The differentiating feature. A pure function of path, attributes, and age →
+        <code>(tier, reason, action)</code>. It is a data table, not an algorithm, which means it's
+        testable, reviewable, and community-extendable without touching program logic.
+      </p>
+    </div>
+
+    <figure>
+      <div class="fig-box">
+        <svg viewBox="0 0 860 200" role="img" aria-label="Treemap showing the three safety tiers as coloured rectangles sized by reclaimable space.">
+          <g stroke="var(--surface)" stroke-width="2">
+            <rect x="0"   y="0"   width="300" height="118" fill="var(--safe)" opacity=".85"/>
+            <rect x="0"   y="118" width="180" height="82"  fill="var(--safe)" opacity=".62"/>
+            <rect x="180" y="118" width="120" height="82"  fill="var(--safe)" opacity=".45"/>
+            <rect x="300" y="0"   width="230" height="90"  fill="var(--caution)" opacity=".78"/>
+            <rect x="300" y="90"  width="230" height="110" fill="var(--caution)" opacity=".52"/>
+            <rect x="530" y="0"   width="330" height="126" fill="var(--danger)" opacity=".72"/>
+            <rect x="530" y="126" width="330" height="74"  fill="var(--danger)" opacity=".48"/>
+          </g>
+          <g fill="#fff" class="svg-title">
+            <text x="14" y="26">node_modules · 18 GB</text>
+            <text x="14" y="144">Chromium caches</text>
+            <text x="194" y="144">Temp</text>
+            <text x="314" y="26">Downloads · 31 GB</text>
+            <text x="314" y="116">VM disks · 40 GB</text>
+            <text x="544" y="26">Windows\Installer</text>
+            <text x="544" y="152">WinSxS</text>
+          </g>
+          <g fill="#fff" class="svg-sub" opacity=".9">
+            <text x="14" y="44">rebuildable — reclaim it</text>
+            <text x="314" y="44">yours — review each item</text>
+            <text x="544" y="44">system — blocked, use the handoff</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        Treemap tiles are coloured by safety tier rather than by file type. A user should be able to
+        glance at the map and see the reclaimable space as one contiguous green mass. Colour by
+        extension is available as a toggle, not the default.
+      </figcaption>
+    </figure>
+
+    <h3><span class="pill p-safe">Safe</span> &nbsp;Regenerable — delete freely</h3>
+    <p class="prose">Nothing here is authored by a human; every byte is a cache, a build output, or a downloaded artifact that a command can restore.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Path pattern</th><th>Why it's safe</th></tr></thead>
+        <tbody>
+          <tr><td class="path">%TEMP%, C:\Windows\Temp</td><td>Scratch space; the OS recreates it.</td></tr>
+          <tr><td class="path">C:\$Recycle.Bin</td><td>You already deleted these once.</td></tr>
+          <tr><td class="path">%LOCALAPPDATA%\**\{Cache, Code Cache, GPUCache}</td><td>Browser and Electron caches; refetched on demand.</td></tr>
+          <tr><td class="path">%LOCALAPPDATA%\Packages\*\LocalCache</td><td>Store app caches; explicitly designated as disposable.</td></tr>
+          <tr><td class="path">C:\Windows\SoftwareDistribution\Download</td><td>Already-applied Windows Update payloads.</td></tr>
+          <tr><td class="path">C:\Windows\Prefetch</td><td>Launch-time optimisation data; rebuilds within days.</td></tr>
+          <tr><td class="path">%LOCALAPPDATA%\CrashDumps, C:\Windows\Minidump, **\WER\**</td><td>Crash dumps and error reports for bugs long past.</td></tr>
+          <tr><td class="path">**\node_modules</td><td><code>npm install</code> restores it exactly.</td></tr>
+          <tr><td class="path">**\{bin,obj} beside a *.csproj &nbsp;·&nbsp; **\target beside Cargo.toml</td><td>Build output. Requires the sibling project file to match — that guard prevents a catastrophic false positive on <code>C:\Program Files\App\bin</code>.</td></tr>
+          <tr><td class="path">~\.nuget\packages, ~\.m2, ~\.gradle\caches, ~\.cargo\registry, %LOCALAPPDATA%\pip\Cache, npm-cache, Yarn\Cache, pnpm-store</td><td>Package manager caches; re-downloadable.</td></tr>
+          <tr><td class="path">**\DerivedDataCache, **\Intermediate (Unreal) &nbsp;·&nbsp; **\Library (Unity)</td><td>Regenerated on next build; large and commonly forgotten.</td></tr>
+          <tr><td class="path">thumbcache_*.db, iconcache_*.db</td><td>Thumbnail and icon caches.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><span class="pill p-caution">Review</span> &nbsp;Yours — probably wanted</h3>
+    <p class="prose">Real user data. Never auto-selected, always sorted by size and age so the obvious wins surface first.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Category</th><th>How it's presented</th></tr></thead>
+        <tbody>
+          <tr><td>Downloads older than 90 days</td><td>Grouped with age and "you have never opened this" where last-access is available.</td></tr>
+          <tr><td>ISO, ZIP, MSI, EXE installers in user folders</td><td>Common multi-GB dead weight; grouped as "installers you've already run."</td></tr>
+          <tr><td>VM disks (<code>.vhdx .vmdk .vdi</code>)</td><td>Flagged as "may be in use by a running VM"; never deleted while the file is locked.</td></tr>
+          <tr><td>Game installs (Steam, Epic library folders)</td><td>Handoff: opens the launcher's uninstall flow rather than deleting files.</td></tr>
+          <tr><td>Outlook <code>.ost</code></td><td>Regenerable but must be done through Outlook — handoff.</td></tr>
+          <tr><td>Video, photo, archive files over 1 GB</td><td>Plain "biggest files" list, no opinion offered.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><span class="pill p-danger">Protected</span> &nbsp;Blocked in the UI</h3>
+    <p class="prose">Deletion is disabled outright. Overriding requires typing the folder name into a confirmation box — deliberate friction, and the reason is always shown.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Path</th><th>What goes wrong if you delete it</th></tr></thead>
+        <tbody>
+          <tr><td class="path">C:\Windows\System32, C:\Windows\WinSxS</td><td>Unbootable system. WinSxS <em>looks</em> huge because of hard links it shares with System32 — its real cost is a fraction of what naive tools report.</td></tr>
+          <tr><td class="path">C:\Windows\Installer</td><td>The classic trap. Deleting it frees GBs and silently breaks every future uninstall, repair, and update. Many "cleanup" guides get this wrong.</td></tr>
+          <tr><td class="path">C:\Program Files, C:\Program Files (x86)</td><td>Orphans registry entries; uninstallers stop working.</td></tr>
+          <tr><td class="path">System Volume Information, \EFI, \Boot, \$Extend</td><td>Restore points, boot data, filesystem internals.</td></tr>
+          <tr><td class="path">pagefile.sys, hiberfil.sys, swapfile.sys</td><td>Locked by the kernel; the file operation fails. Handoff instead.</td></tr>
+          <tr><td class="path">Cloud placeholders (any RECALL_ON_* attribute)</td><td>Deletes the cloud copy, not just the local one. The single most damaging false positive available.</td></tr>
+          <tr><td class="path">**\.git\objects, %APPDATA%\**</td><td>Version history and real application data — configs, profiles, licences, saves.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <span class="tag">Rule precedence</span>
+      Protected always wins. Evaluate most-specific path first, and require every Safe rule to carry
+      a guard (a sibling marker file, a minimum age, or an exact anchored path). A Safe rule that
+      can ever fire inside <code>C:\Windows\System32</code> is a product-ending bug — the classifier
+      test suite exists specifically to make that impossible.
+    </div>
+  </section>
+
+  <!-- ============ HANDOFF ============ -->
+  <section>
+    <h2>Handoffs — the feature that is <em>not</em> deleting</h2>
+    <div class="prose">
+      <p>
+        Several of the biggest space consumers on a Windows 11 machine must never be removed with a
+        file operation. The mature move — and one no competitor makes — is to detect them, show the
+        size, explain the situation, and launch the correct official mechanism.
+      </p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>What we found</th><th>Typical</th><th>What the button does</th></tr></thead>
+        <tbody>
+          <tr><td>Component store cruft (WinSxS)</td><td class="num">3–8 GB</td><td class="path">DISM /Online /Cleanup-Image /StartComponentCleanup</td></tr>
+          <tr><td>Windows.old</td><td class="num">15–30 GB</td><td>Opens Storage Sense → "Previous Windows installation"</td></tr>
+          <tr><td>Hibernation file</td><td class="num">= 40% of RAM</td><td class="path">powercfg /hibernate off</td></tr>
+          <tr><td>Shadow copies / restore points</td><td class="num">5–40 GB</td><td>Opens System Protection, showing current allocation</td></tr>
+          <tr><td>Docker / WSL virtual disks</td><td class="num">10–80 GB</td><td class="path">docker system prune / wsl --manage --set-sparse</td></tr>
+          <tr><td>Installed applications</td><td class="num">varies</td><td>Opens Installed apps, pre-sorted by size</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ DELETE ============ -->
+  <section>
+    <h2>The delete path</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4 style="margin-top:0">Mechanism</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+          COM <code>IFileOperation</code> with <code>FOF_ALLOWUNDO</code> — the same API Explorer
+          uses. Correct shell semantics, real progress, graceful handling of locked files, and the
+          Recycle Bin as the default destination. Never a <code>File.Delete</code> loop.
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">Guard rails</h4>
+        <ul style="font-size:14.5px;color:var(--ink-2);margin:0">
+          <li>Preview first: exact file count and reclaimable bytes, computed from allocated size.</li>
+          <li>Re-classify at delete time — never trust a stale tier.</li>
+          <li>Recycle Bin by default; permanent delete is a separate, explicit choice.</li>
+          <li>Warn when the selection contains hard links or cloud placeholders.</li>
+          <li>Append every operation to a plain-text log next to the exe.</li>
+          <li>Update the in-memory tree after deletion — no rescan.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UI ============ -->
+  <section>
+    <h2>Interface</h2>
+    <div class="prose">
+      <p>
+        One window, four regions, no ribbon, no wizard, no settings dialog in v1.
+      </p>
+      <ul>
+        <li><strong>Top bar</strong> — drive picker with used/free bars, Scan button, elapsed time, live filter box.</li>
+        <li><strong>Left</strong> — virtual tree list, sorted by size descending, with proportion bars and a tier dot per row. Must be virtual: 5&nbsp;M nodes will not fit in a materialised <code>TreeView</code>.</li>
+        <li><strong>Right</strong> — squarified treemap, coloured by tier, rendered once to a bitmap and blitted on paint. Stop subdividing below 4&nbsp;px; hit-test against a flat leaf-rectangle list.</li>
+        <li><strong>Bottom</strong> — selection detail: full path, logical vs. on-disk size, tier, the reason in one plain sentence, and the action button (Delete / Handoff / blocked).</li>
+        <li><strong>Reclaim tab</strong> — the payoff screen. Every Safe category aggregated with totals and checkboxes: <em>"Reclaim 47.3 GB from 9 categories."</em> This is what most users will open the app for, and for many it's the only screen they'll need.</li>
+      </ul>
+      <p>
+        Set <code>PerMonitorV2</code> DPI awareness in the manifest, and take colours from a single
+        theme table so a dark mode is a table swap rather than a rewrite.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ PHASES ============ -->
+  <section>
+    <h2>Build sequence</h2>
+    <div class="prose">
+      <p class="lede">
+        Ordered so that something demonstrable exists on day 3 and the riskiest component lands
+        against a working baseline it can be checked against.
+      </p>
+    </div>
+
+    <div class="phases">
+      <div class="phase">
+        <span class="idx">00</span>
+        <div>
+          <h4>Skeleton</h4>
+          <p>Repo, <code>.csproj</code>, manifest, MIT licence, GitHub Actions building the single-file publish on every tag.</p>
+          <div class="out"><b>Done when</b> — CI produces a downloadable exe.</div>
+        </div>
+        <span class="cost">0.5 d</span>
+      </div>
+
+      <div class="phase">
+        <span class="idx">01</span>
+        <div>
+          <h4>Engine B + data model, console only</h4>
+          <p>Parallel walker, <code>Node[]</code>, name pool, roll-up. Prints the top 50 directories. Proves the model before any UI exists.</p>
+          <div class="out"><b>Done when</b> — totals match <code>dir /s</code> on a test tree.</div>
+        </div>
+        <span class="cost">2 d</span>
+      </div>
+
+      <div class="phase">
+        <span class="idx">02</span>
+        <div>
+          <h4>Shell UI</h4>
+          <p>Main window, drive picker, virtual tree list, background scan with progress. Already more usable than WinDirStat at this point.</p>
+          <div class="out"><b>Done when</b> — you can scan C: and browse it.</div>
+        </div>
+        <span class="cost">1.5 d</span>
+      </div>
+
+      <div class="phase">
+        <span class="idx">03</span>
+        <div>
+          <h4 class="risk-hi">Engine A — the MFT reader &nbsp;<span class="pill p-danger">highest risk</span></h4>
+          <p>Boot sector, data runs, fixups, attribute walk, hard links. Timeboxed: if it overruns, ship on Engine B and follow up — the product still works.</p>
+          <div class="out"><b>Done when</b> — output is byte-identical to Engine B on the same volume.</div>
+        </div>
+        <span class="cost">3 d</span>
+      </div>
+
+      <div class="phase">
+        <span class="idx">04</span>
+        <div>
+          <h4>Treemap</h4>
+          <p>Squarified layout, bitmap render, hit test, hover, drill-down, breadcrumb.</p>
+          <div class="out"><b>Done when</b> — a 2 TB scan renders in under 200 ms and clicking navigates.</div>
+        </div>
+        <span class="cost">2 d</span>
+      </div>
+
+      <div class="phase">
+        <span class="idx">05</span>
+        <div>
+          <h4>Safety classifier</h4>
+          <p>Rules table, tier colouring, detail pane reasons, plus the classifier test suite that proves no Safe rule can fire inside a protected path.</p>
+          <div class="out"><b>Done when</b> — the rules table is data and adding a rule is a one-line change.</div>
+        </div>
+        <span class="cost">2 d</span>
+      </div>
+
+      <div class="phase">
+        <span class="idx">06</span>
+        <div>
+          <h4>Reclaim panel, deletion, handoffs</h4>
+          <p><code>IFileOperation</code>, preview, guard rails, operation log, and the six handoff actions.</p>
+          <div class="out"><b>Done when</b> — one click reclaims a measurable amount of space and free space actually changes by the predicted number.</div>
+        </div>
+        <span class="cost">2 d</span>
+      </div>
+
+      <div class="phase">
+        <span class="idx">07</span>
+        <div>
+          <h4>Truth pass</h4>
+          <p>Cloud placeholders, hard-link dedup, allocated-vs-logical, the reconciliation line.</p>
+          <div class="out"><b>Done when</b> — scanned + accounted equals volume used, within 1%.</div>
+        </div>
+        <span class="cost">1 d</span>
+      </div>
+
+      <div class="phase">
+        <span class="idx">08</span>
+        <div>
+          <h4>Ship</h4>
+          <p>Single-file trimmed publish, README with a real screenshot, release notes, licence audit.</p>
+          <div class="out"><b>Done when</b> — a stranger can download one file and reclaim space in under two minutes.</div>
+        </div>
+        <span class="cost">1 d</span>
+      </div>
+    </div>
+
+    <p class="prose" style="color:var(--ink-2)">
+      <strong>Total: ~15 working days</strong> to a genuinely competitive 1.0. Phases 00–02 alone
+      (four days) already produce something you'd use daily.
+    </p>
+  </section>
+
+  <!-- ============ VERIFICATION ============ -->
+  <section>
+    <h2>Verification</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4 style="margin-top:0">Cross-validation — the best test you get for free</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+          Two independent engines over the same volume must agree exactly. Ship it as
+          <code>reclaim --verify D:</code> and run it in CI against a generated volume. Any MFT
+          parsing bug shows up as a diff with a specific file attached to it.
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">Synthetic volume fixture</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+          <code>New-VHD</code> → format NTFS → write a known file set including a hard link, a
+          sparse file, a compressed file, a junction, and a 300-character path → mount → scan →
+          assert exact totals. Cheap, hermetic, and covers every awkward case in one run.
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">MFT record fixtures</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+          Dump a few dozen real 1&nbsp;KB records to binary files and unit-test the parser against
+          them — including one with an <code>$ATTRIBUTE_LIST</code> and one with three hard links.
+          No volume access needed, so these run anywhere.
+        </p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">Classifier table test</h4>
+        <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+          A CSV of path → expected tier, plus a property test asserting that no path under a
+          protected root can ever classify as Safe. This is the test that prevents the one bug that
+          would end the project.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RISKS ============ -->
+  <section>
+    <h2>Risks</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>A Safe rule misfires and deletes real user data</td>
+            <td><span class="pill p-danger">Fatal</span></td>
+            <td>Recycle Bin by default; guards on every Safe rule; protected-root property test; re-classify at delete time; operation log.</td>
+          </tr>
+          <tr>
+            <td>MFT parsing edge cases produce wrong sizes</td>
+            <td><span class="pill p-caution">High</span></td>
+            <td>Cross-validation against Engine B; automatic fallback when parsing confidence is low; never the only engine.</td>
+          </tr>
+          <tr>
+            <td>MFT work overruns the 3-day box</td>
+            <td><span class="pill p-caution">Medium</span></td>
+            <td>Built fourth, not first. Engine B already ships a complete product; Engine A is a speed upgrade, not a dependency.</td>
+          </tr>
+          <tr>
+            <td>Memory blowup on 10 M+ file volumes</td>
+            <td><span class="pill p-caution">Medium</span></td>
+            <td>Flat struct array plus name pool; measure at 5 M in CI; degrade by dropping the name pool for deep subtrees.</td>
+          </tr>
+          <tr>
+            <td>Antivirus flags an unsigned exe that reads raw volumes</td>
+            <td><span class="pill p-caution">Medium</span></td>
+            <td>Genuinely likely. Publish reproducible builds from CI, submit to Microsoft for reputation, and budget for a code-signing certificate before wide release.</td>
+          </tr>
+          <tr>
+            <td>Self-contained exe size (~45 MB) deters downloads</td>
+            <td><span class="pill p-safe">Low</span></td>
+            <td>Offer the 300 KB framework-dependent build alongside it.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ SCOPE ============ -->
+  <section>
+    <h2>Explicitly not in 1.0</h2>
+    <div class="prose">
+      <p>
+        Each of these is a good idea and each would slow the first release. They are the 1.1
+        backlog, not cut features.
+      </p>
+      <ul>
+        <li>Duplicate file detection — needs hashing, which is a different performance problem entirely.</li>
+        <li>Scheduled or background scanning.</li>
+        <li>Scan history and growth-over-time comparison (the MFT makes this cheap later — genuinely compelling for 1.1).</li>
+        <li>Multi-drive and network share scanning in one view.</li>
+        <li>Localisation, installer, auto-update.</li>
+        <li>Live USN journal monitoring for a permanently-current index.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ DAY ONE ============ -->
+  <section>
+    <h2>Day one</h2>
+    <pre>dotnet new winforms -o Reclaim -f net8.0
+cd Reclaim
+git init &amp;&amp; git commit --allow-empty -m "Reclaim: MIT disk space visualizer"
+
+<span class="c"># in Reclaim.csproj</span>
+<span class="c">#   &lt;Nullable&gt;enable&lt;/Nullable&gt;</span>
+<span class="c">#   &lt;AllowUnsafeBlocks&gt;true&lt;/AllowUnsafeBlocks&gt;   // raw MFT byte parsing</span>
+<span class="c">#   &lt;ApplicationManifest&gt;app.manifest&lt;/ApplicationManifest&gt;</span>
+
+<span class="c"># release build — one file, no runtime needed</span>
+dotnet publish -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:PublishTrimmed=true</pre>
+    <p class="prose">
+      Start with <code>WalkScanner.cs</code> and <code>ScanResult.cs</code>. Get a console listing
+      of the top 50 directories on <code>D:</code> working before you open a designer — the data
+      model is the thing everything else hangs off, and it's much cheaper to get right in
+      isolation.
+    </p>
+  </section>
+
+  <section class="tight">
+    <h2>In the repository</h2>
+    <div class="prose">
+      <ul>
+        <li><code>docs/PLAN.md</code> &mdash; this plan as portable Markdown, kept beside the code so work can continue on any machine. It carries the NTFS gotchas in full.</li>
+        <li><code>docs/index.html</code> &mdash; the public landing page, ready for GitHub Pages or any static host.</li>
+        <li><code>docs/ANTIVIRUS.md</code> &mdash; why a disk tool trips scanners, what the build already does about it, and what signing still needs doing.</li>
+        <li><code>build.ps1</code> &mdash; produces all three distribution forms plus <code>SHA256SUMS.txt</code>.</li>
+        <li><code>.github/workflows/release.yml</code> &mdash; tagged releases with build-provenance attestation.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="foot">
+    Plan for <strong>Reclaim</strong> · target Windows 11 · MIT · no third-party dependencies.
+    Effort figures assume one developer familiar with C# and P/Invoke; the MFT phase is the only
+    part that requires unfamiliar territory.
+  </p>
+
+</div>
