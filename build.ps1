@@ -9,7 +9,8 @@
          The recommended download for most people.
       3. self-contained single file - one .exe that unpacks native libraries to a temp
          directory on first run. Most convenient, and the form heuristic scanners are
-         most suspicious of. See docs/ANTIVIRUS.md.
+         most suspicious of. See docs/ANTIVIRUS.md. Produced twice: as the .exe itself,
+         and zipped, because the .exe exceeds GitHub's 100 MB repository file limit.
 
     Compression is deliberately off everywhere: a compressed bundle looks like a packed
     binary, which is one of the strongest false-positive triggers there is.
@@ -49,13 +50,21 @@ Compress-Archive -Path "$folder\*" -DestinationPath "$folder.zip" -Force
 Remove-Item $folder -Recurse -Force
 
 Write-Host "==> self-contained single file" -ForegroundColor Cyan
+$single = "$out\Reclaim-$Version-win-x64-single-file.exe"
 dotnet publish @common --self-contained true `
     -p:PublishSingleFile=true `
     -p:IncludeNativeLibrariesForSelfExtract=true `
     -p:EnableCompressionInSingleFile=false `
     -o "$out\sf" | Out-Null
-Copy-Item "$out\sf\Reclaim.exe" "$out\Reclaim-$Version-win-x64-single-file.exe"
+Copy-Item "$out\sf\Reclaim.exe" $single
 Remove-Item "$out\sf" -Recurse -Force
+
+# The single file exe is ~154 MB and GitHub refuses repository files over 100 MB, so it is
+# also published zipped (~62 MB) and only the zip is committed. The exe stays in dist/ for
+# local use and for the release upload, where the limit is 2 GB; .gitignore keeps it out of
+# the repository so a push can never fail on its size.
+Write-Host "==> single file, zipped for GitHub (100 MB repository limit)" -ForegroundColor Cyan
+Compress-Archive -Path $single -DestinationPath "$out\Reclaim-$Version-win-x64-single-file.zip" -Force
 
 Write-Host "`n==> checksums" -ForegroundColor Cyan
 $lines = Get-ChildItem $out -File | Sort-Object Name | ForEach-Object {

@@ -47,8 +47,9 @@ need no such workaround.
 
 ### Verifying what you downloaded
 
-[`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt) lists the checksum of each build **as the build
-produced it**, so for the single file, hash the extracted `.exe` rather than the zip:
+[`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt) lists a checksum for every artifact, including
+both the single-file `.zip` and the `.exe` inside it, so you can verify the download before
+extracting and the extracted executable afterwards:
 
 ```powershell
 Get-FileHash .\Reclaim-1.0.0-win-x64-single-file.exe -Algorithm SHA256

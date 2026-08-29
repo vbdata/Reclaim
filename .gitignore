@@ -7,4 +7,5 @@ reclaim-log.txt
 reclaim-crash.txt
 publish/
 publish-fd/
-dist/Reclaim-1.0.0-win-x64-single-file.exe
+# 154 MB, over GitHub's 100 MB file limit - the .zip beside it is committed instead
+dist/*-single-file.exe

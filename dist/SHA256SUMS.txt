@@ -1,3 +1,4 @@
-dd77d12cef5470527f70eb90c22897aaa18cba798cec4c7e63da8b1c8f2cf5a6  Reclaim-1.0.0-win-x64.zip
 5e275f6830fb59493fc151e36804030e131704e448cabacf871f204a2ab4d6fb  Reclaim-1.0.0-win-x64-framework-dependent.exe
 b7236bf8fc6bb06ceb0de6f088e55fc406dfafcc8c308670f1937ed9e0f889f4  Reclaim-1.0.0-win-x64-single-file.exe
+d63b3c25547ee5a0e1f868f7562dfc4e3376ef0e5e7a29491e50e28677407d25  Reclaim-1.0.0-win-x64-single-file.zip
+dd77d12cef5470527f70eb90c22897aaa18cba798cec4c7e63da8b1c8f2cf5a6  Reclaim-1.0.0-win-x64.zip
