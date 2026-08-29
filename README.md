@@ -25,16 +25,39 @@
 
 ## Download
 
-| Build | Size | Notes |
-|---|---|---|
-| `Reclaim-x.y.z-win-x64.zip` | ~61 MB | **Recommended.** Self-contained, no .NET runtime needed, nothing unpacks at startup. |
-| `Reclaim-x.y.z-win-x64-framework-dependent.exe` | ~0.4 MB | Needs the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). Fewest antivirus false positives. |
-| `Reclaim-x.y.z-win-x64-single-file.exe` | ~154 MB | One file; unpacks its native libraries on first run. Most convenient, most likely to be flagged. |
+The builds are committed to this repository under [`dist/`](dist), so you can download one
+directly — no release page, no build step:
 
-Every release ships `SHA256SUMS.txt` and a signed GitHub build-provenance attestation:
+| Build | Download | Size | Notes |
+|---|---|---|---|
+| Self-contained folder | [`Reclaim-1.0.0-win-x64.zip`](https://github.com/vbdata/Reclaim/raw/master/dist/Reclaim-1.0.0-win-x64.zip) | 61 MB | **Recommended.** No .NET runtime needed, nothing unpacks at startup. Extract and run `Reclaim.exe`. |
+| Framework-dependent | [`Reclaim-1.0.0-win-x64-framework-dependent.exe`](https://github.com/vbdata/Reclaim/raw/master/dist/Reclaim-1.0.0-win-x64-framework-dependent.exe) | 0.4 MB | Needs the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). Fewest antivirus false positives. Runs as downloaded. |
+| Single file | [`Reclaim-1.0.0-win-x64-single-file.zip`](https://github.com/vbdata/Reclaim/raw/master/dist/Reclaim-1.0.0-win-x64-single-file.zip) | 62 MB zipped, 154 MB extracted | One self-contained `.exe` that unpacks its native libraries on first run. Most convenient, most likely to be flagged. |
+
+### Why the single file is distributed as a `.zip`
+
+GitHub does not accept files larger than 100 MB in a repository, and
+`Reclaim-1.0.0-win-x64-single-file.exe` is 154 MB. It is therefore shipped compressed, as
+`Reclaim-1.0.0-win-x64-single-file.zip` (62 MB), which contains that one `.exe` and nothing
+else. Download the zip, extract it anywhere, and run the extracted
+`Reclaim-1.0.0-win-x64-single-file.exe` — it is byte-for-byte the file the build produced.
+
+The framework-dependent build and the self-contained folder are both well under the limit and
+need no such workaround.
+
+### Verifying what you downloaded
+
+[`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt) lists the checksum of each build **as the build
+produced it**, so for the single file, hash the extracted `.exe` rather than the zip:
+
+```powershell
+Get-FileHash .\Reclaim-1.0.0-win-x64-single-file.exe -Algorithm SHA256
+```
+
+Tagged releases additionally carry a signed GitHub build-provenance attestation:
 
 ```bash
-gh attestation verify Reclaim-1.0.0-win-x64-single-file.exe --repo OWNER/reclaim
+gh attestation verify Reclaim-1.0.0-win-x64-single-file.exe --repo vbdata/Reclaim
 ```
 
 > **Windows may warn you.** These builds are not code signed yet, and a tool that opens raw
@@ -172,6 +195,9 @@ exact file count and the bytes that will actually be freed; the selection is re-
 delete time rather than trusting a stale verdict; and every operation is appended to
 `reclaim-log.txt` next to the executable.
 
+None of that makes a deletion reversible once the Recycle Bin is emptied. See the
+[Disclaimer](#disclaimer) before you use Reclaim on a machine that matters.
+
 ## Layout
 
 ```
@@ -187,6 +213,26 @@ docs/               landing page, engineering plan, developer notes, antivirus n
 Roughly 2,600 lines of C# in total. If you are going to change `Scan/MftScanner.cs`, read
 **[docs/PLAN.md §6 — NTFS gotchas](docs/PLAN.md)** first; it records four bugs that all
 produced plausible-looking output.
+
+## Disclaimer
+
+**Use Reclaim at your own risk.** It is a tool that deletes files, and deleting files is
+irreversible in ways no safeguard can fully anticipate.
+
+Reclaim ships with a conservative classifier, a Protected tier that blocks deletion outright,
+Recycle Bin semantics rather than permanent removal, and a re-classification pass immediately
+before anything is deleted. Those measures reduce risk; they do not eliminate it. The
+classifier is a table of heuristics, and no heuristic can know what a particular file means on
+a particular machine.
+
+You are responsible for what you select and confirm. The author accepts **no responsibility
+and no liability** for data loss, deleted files, system damage, downtime, or any other
+consequence arising from use of this software — whether caused by a defect, a misclassified
+file, or a deletion you approved. Review the selection before confirming, and keep a current
+backup of anything you cannot afford to lose.
+
+This software is provided "as is", without warranty of any kind, as set out in the
+[MIT licence](LICENSE).
 
 ## Licence
 
