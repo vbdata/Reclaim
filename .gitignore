@@ -7,3 +7,4 @@ reclaim-log.txt
 reclaim-crash.txt
 publish/
 publish-fd/
+dist/Reclaim-1.0.0-win-x64-single-file.exe
